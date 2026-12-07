@@ -22,11 +22,11 @@ namespace JumpSaves.Model
             syncContext_ = syncContext;
             manager_ = manager;
 
-#if DEBUG
-            DefaultSavePath = "C:\\Prj\\JumpSpaceSaves\\Data\\NewVersion_2";
-#else
+//#if DEBUG
+//            DefaultSavePath = "C:\\Prj\\JumpSpaceSaves\\Data\\NewVersion_2";
+//#else
             DefaultSavePath = JSL.SaveDir.GetDefault(false)?.Path;
-#endif
+//#endif
 
             DefaultSavePathHasExperimental = JSL.SaveDir.HasExperimental(DefaultSavePath);
 

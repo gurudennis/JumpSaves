@@ -52,6 +52,12 @@ namespace JumpSaves
 
         private void ResourceView_Load(object sender, EventArgs e)
         {
+            numericGreen.Maximum = JSL.ResourceEditor.MaxIngots;
+            numericBlue.Maximum = JSL.ResourceEditor.MaxIngots;
+            numericPurple.Maximum = JSL.ResourceEditor.MaxIngots;
+            numericOrange.Maximum = JSL.ResourceEditor.MaxIngots;
+            numericRed.Maximum = JSL.ResourceEditor.MaxIngots;
+
             OnStateChange();
         }
 

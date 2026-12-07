@@ -1,4 +1,6 @@
-﻿namespace JSL
+﻿using System;
+
+namespace JSL
 {
     public class ResourceEditor : Editor
     {
@@ -104,8 +106,17 @@
             }
         }
 
+        public static int MaxIngots
+        {
+            get
+            {
+                return Math.Max(MaxIngots_Legacy, MaxIngots_New);
+            }
+        }
+
         public static readonly int MaxCredits = 500000;
-        public static readonly int MaxIngots = 1000;
+        public static readonly int MaxIngots_Legacy = 1000;
+        public static readonly int MaxIngots_New = 9999; // Not sure, but it's clear that the Beta version allows more than 1000
 
         private Resources resources_;
     }

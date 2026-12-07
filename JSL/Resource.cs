@@ -49,9 +49,9 @@ namespace JSL
     {
         public Resources(object o, object[] parent) : base(o, parent)
         {
-            if (Root.Length != ExpectedElementCount)
+            if (Root.Length != ExpectedElementCount_Legacy && Root.Length != ExpectedElementCount_New)
             {
-                throw new ArgumentException($"Expected {ExpectedElementCount} elements in Resources, found {Root.Length}.");
+                throw new ArgumentException($"Expected {ExpectedElementCount_Legacy} or {ExpectedElementCount_New} elements in Resources, found {Root.Length}.");
             }
         }
 
@@ -127,11 +127,14 @@ namespace JSL
         {
             get
             {
-                return Elements[Index_RedIngots].Value;
+                return Elements.Length > Index_RedIngots ? Elements[Index_RedIngots].Value : 0;
             }
             set
             {
-                Elements[Index_RedIngots].Value = value;
+                if (Elements.Length > Index_RedIngots)
+                {
+                    Elements[Index_RedIngots].Value = value;
+                }
             }
         }
 
@@ -140,7 +143,8 @@ namespace JSL
         private const int Index_BlueIngots = 2;
         private const int Index_PurpleIngots = 3;
         private const int Index_OrangeIngots = 4;
-        private const int Index_RedIngots = 5;
-        private const int ExpectedElementCount = 6;
+        private const int Index_RedIngots = 5; // May be absent due to behavior in current Beta where there's one less resource
+        private const int ExpectedElementCount_Legacy = 6;
+        private const int ExpectedElementCount_New = 5;
     }
 }
