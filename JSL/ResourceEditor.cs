@@ -42,17 +42,17 @@ namespace JSL
             }
         }
 
-        public int BlueIngots
+        public int BlueIngots_Legacy
         {
             get
             {
-                return resources_.BlueIngots;
+                return resources_.BlueIngots_Legacy;
             }
             set
             {
-                if (value != resources_.BlueIngots)
+                if (value != resources_.BlueIngots_Legacy)
                 {
-                    resources_.BlueIngots = value;
+                    resources_.BlueIngots_Legacy = value;
                     RootEditor.IsDirty = true;
                 }
             }
@@ -74,17 +74,17 @@ namespace JSL
             }
         }
 
-        public int OrangeIngots
+        public int OrangeIngots_Legacy
         {
             get
             {
-                return resources_.OrangeIngots;
+                return resources_.OrangeIngots_Legacy;
             }
             set
             {
-                if (value != resources_.OrangeIngots)
+                if (value != resources_.OrangeIngots_Legacy)
                 {
-                    resources_.OrangeIngots = value;
+                    resources_.OrangeIngots_Legacy = value;
                     RootEditor.IsDirty = true;
                 }
             }
@@ -106,17 +106,25 @@ namespace JSL
             }
         }
 
-        public static int MaxIngots
+        public int Tokens
         {
             get
             {
-                return Math.Max(MaxIngots_Legacy, MaxIngots_New);
+                return resources_.Tokens;
+            }
+            set
+            {
+                if (value != resources_.Tokens)
+                {
+                    resources_.Tokens = value;
+                    RootEditor.IsDirty = true;
+                }
             }
         }
 
         public static readonly int MaxCredits = 500000;
-        public static readonly int MaxIngots_Legacy = 1000;
-        public static readonly int MaxIngots_New = 9999; // Not sure, but it's clear that the Beta version allows more than 1000
+        public static readonly int MaxIngots = 100000; // unclear
+        public static readonly int MaxTokens = 10000; // unclear
 
         private Resources resources_;
     }

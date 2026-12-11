@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JSL
 {
@@ -49,9 +45,9 @@ namespace JSL
     {
         public Resources(object o, object[] parent) : base(o, parent)
         {
-            if (Root.Length != ExpectedElementCount_Legacy && Root.Length != ExpectedElementCount_New)
+            if (Root.Length != ExpectedElementCount && Root.Length != ExpectedElementCount_Legacy)
             {
-                throw new ArgumentException($"Expected {ExpectedElementCount_Legacy} or {ExpectedElementCount_New} elements in Resources, found {Root.Length}.");
+                throw new ArgumentException($"Expected {ExpectedElementCount_Legacy} or {ExpectedElementCount_Legacy} elements in Resources, found {Root.Length}.");
             }
         }
 
@@ -87,15 +83,18 @@ namespace JSL
             }
         }
 
-        public int BlueIngots
+        public int BlueIngots_Legacy
         {
             get
             {
-                return Elements[Index_BlueIngots].Value;
+                return IsLegacy ? Elements[Index_BlueIngots_Legacy].Value : 0;
             }
             set
             {
-                Elements[Index_BlueIngots].Value = value;
+                if (IsLegacy)
+                {
+                    Elements[Index_BlueIngots_Legacy].Value = value;
+                }
             }
         }
 
@@ -103,23 +102,26 @@ namespace JSL
         {
             get
             {
-                return Elements[Index_PurpleIngots].Value;
+                return Elements[IsLegacy ? Index_PurpleIngots_Legacy : Index_PurpleIngots].Value;
             }
             set
             {
-                Elements[Index_PurpleIngots].Value = value;
+                Elements[IsLegacy ? Index_PurpleIngots_Legacy : Index_PurpleIngots].Value = value;
             }
         }
 
-        public int OrangeIngots
+        public int OrangeIngots_Legacy
         {
             get
             {
-                return Elements[Index_OrangeIngots].Value;
+                return IsLegacy ? Elements[Index_OrangeIngots_Legacy].Value : 0;
             }
             set
             {
-                Elements[Index_OrangeIngots].Value = value;
+                if (IsLegacy)
+                {
+                    Elements[Index_OrangeIngots_Legacy].Value = value;
+                }
             }
         }
 
@@ -127,24 +129,45 @@ namespace JSL
         {
             get
             {
-                return Elements.Length > Index_RedIngots ? Elements[Index_RedIngots].Value : 0;
+                return Elements[IsLegacy ? Index_RedIngots_Legacy : Index_RedIngots].Value;
             }
             set
             {
-                if (Elements.Length > Index_RedIngots)
-                {
-                    Elements[Index_RedIngots].Value = value;
-                }
+                Elements[IsLegacy ? Index_RedIngots_Legacy : Index_RedIngots].Value = value;
+            }
+        }
+
+        public int Tokens
+        {
+            get
+            {
+                return Elements[Index_Tokens].Value;
+            }
+            set
+            {
+                Elements[Index_Tokens].Value = value;
+            }
+        }
+
+        public bool IsLegacy
+        {
+            get
+            {
+                return Root.Length == ExpectedElementCount_Legacy;
             }
         }
 
         private const int Index_Credits = 0;
         private const int Index_GreenIngots = 1;
-        private const int Index_BlueIngots = 2;
-        private const int Index_PurpleIngots = 3;
-        private const int Index_OrangeIngots = 4;
-        private const int Index_RedIngots = 5; // May be absent due to behavior in current Beta where there's one less resource
+        private const int Index_BlueIngots_Legacy = 2;
+        private const int Index_PurpleIngots = 2;
+
+        private const int Index_PurpleIngots_Legacy = 3;
+        private const int Index_OrangeIngots_Legacy = 4;
+        private const int Index_RedIngots = 3;
+        private const int Index_Tokens = 4;
+        private const int Index_RedIngots_Legacy = 5;
+        private const int ExpectedElementCount = 5;
         private const int ExpectedElementCount_Legacy = 6;
-        private const int ExpectedElementCount_New = 5;
     }
 }
