@@ -145,7 +145,7 @@ namespace JSL
                 {
                     using (Stream stream = file.Open())
                     {
-                        AddEntry(ReadEntry(stream, file.Length, file.Name).Item, ConflictBehavior.Error);
+                        AddEntry(ReadEntry(stream, file.Length, file.Name).Item, ConflictBehavior.Skip);
                     }
                 }
             }
