@@ -617,7 +617,7 @@
         "DisplayName" = "8:Release"
         "IsDebugOnly" = "11:FALSE"
         "IsReleaseOnly" = "11:TRUE"
-        "OutputFilename" = "8:Release\\JumpSavesSetup_1_0_24_4.msi"
+        "OutputFilename" = "8:Release\\JumpSavesSetup_1_0_24_5.msi"
         "PackageFilesAs" = "3:2"
         "PackageFileSize" = "3:-2147483648"
         "CabType" = "3:1"
@@ -1558,7 +1558,7 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:JumpSaves"
-        "ProductCode" = "8:{65DB3DD1-12DF-4A3B-843D-8B05E3C626CA}"
+        "ProductCode" = "8:{509B938B-2919-4902-B902-F2A4DC860812}"
         "PackageCode" = "8:{93EE00D1-C798-4DA7-9E31-065B6630B674}"
         "UpgradeCode" = "8:{F3C90592-3F16-4285-A930-9CCEA8EC2C95}"
         "AspNetVersion" = "8:2.0.50727.0"

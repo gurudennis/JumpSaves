@@ -1224,7 +1224,15 @@ namespace JSL
 
         public void Import(string path)
         {
+            IList<Library.Entry> oldEntries = library_.Entries.ToList();
+
             library_.Import(path);
+
+            IList<Library.Entry> addedEntries = library_.Entries.Except(oldEntries).ToList();
+            for (int i = 0; i < addedEntries.Count; ++i)
+            {
+                addedEntries[i].Item.EnsureUserCookie<MajorItemUserCookie>().IsNew = true;
+            }
         }
 
         public IReadOnlyList<string> TakeFailures()
