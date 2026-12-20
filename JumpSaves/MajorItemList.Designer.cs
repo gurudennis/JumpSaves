@@ -58,6 +58,16 @@ namespace JumpSaves
             this.toolStripLabelMonitor = new System.Windows.Forms.ToolStripLabel();
             this.toolStripComboBoxMonitor = new System.Windows.Forms.ToolStripComboBox();
             this.contextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.transferToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.addToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cloneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.removeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.propertiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.importToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reloadFromDiskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.browseDireToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.selectAllSuperiorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.selectAllRareToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.selectAllUncommonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -260,7 +270,7 @@ namespace JumpSaves
             this.toolStripButtonClone.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonClone.Name = "toolStripButtonClone";
             this.toolStripButtonClone.Size = new System.Drawing.Size(29, 28);
-            this.toolStripButtonClone.Text = "Clone selected items";
+            this.toolStripButtonClone.Text = "Clone selected item";
             this.toolStripButtonClone.Click += new System.EventHandler(this.toolStripButtonClone_Click);
             // 
             // toolStripButtonRemove
@@ -376,39 +386,126 @@ namespace JumpSaves
             // 
             this.contextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.transferToolStripMenuItem,
+            this.addToolStripMenuItem,
+            this.cloneToolStripMenuItem,
+            this.removeToolStripMenuItem,
+            this.propertiesToolStripMenuItem,
+            this.exportToolStripMenuItem,
+            this.importToolStripMenuItem,
+            this.reloadFromDiskToolStripMenuItem,
+            this.browseDireToolStripMenuItem,
+            this.toolStripSeparator1,
             this.selectAllSuperiorToolStripMenuItem,
             this.selectAllRareToolStripMenuItem,
             this.selectAllUncommonToolStripMenuItem,
             this.selectAllCommonToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(220, 100);
+            this.contextMenuStrip.Size = new System.Drawing.Size(300, 348);
             this.contextMenuStrip.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_Opening);
+            // 
+            // transferToolStripMenuItem
+            // 
+            this.transferToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Transfer;
+            this.transferToolStripMenuItem.Name = "transferToolStripMenuItem";
+            this.transferToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.transferToolStripMenuItem.Text = "Transfer a copy of selected items";
+            this.transferToolStripMenuItem.Click += new System.EventHandler(this.transferToolStripMenuItem_Click);
+            // 
+            // addToolStripMenuItem
+            // 
+            this.addToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Add;
+            this.addToolStripMenuItem.Name = "addToolStripMenuItem";
+            this.addToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.addToolStripMenuItem.Text = "Add...";
+            this.addToolStripMenuItem.Click += new System.EventHandler(this.addToolStripMenuItem_Click);
+            // 
+            // cloneToolStripMenuItem
+            // 
+            this.cloneToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Clone;
+            this.cloneToolStripMenuItem.Name = "cloneToolStripMenuItem";
+            this.cloneToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.cloneToolStripMenuItem.Text = "Clone selected item";
+            this.cloneToolStripMenuItem.Click += new System.EventHandler(this.cloneToolStripMenuItem_Click);
+            // 
+            // removeToolStripMenuItem
+            // 
+            this.removeToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Remove;
+            this.removeToolStripMenuItem.Name = "removeToolStripMenuItem";
+            this.removeToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.removeToolStripMenuItem.Text = "Remove selected items";
+            this.removeToolStripMenuItem.Click += new System.EventHandler(this.removeToolStripMenuItem_Click);
+            // 
+            // propertiesToolStripMenuItem
+            // 
+            this.propertiesToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Edit;
+            this.propertiesToolStripMenuItem.Name = "propertiesToolStripMenuItem";
+            this.propertiesToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.propertiesToolStripMenuItem.Text = "Properties of selected item...";
+            this.propertiesToolStripMenuItem.Click += new System.EventHandler(this.propertiesToolStripMenuItem_Click);
+            // 
+            // exportToolStripMenuItem
+            // 
+            this.exportToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Export;
+            this.exportToolStripMenuItem.Name = "exportToolStripMenuItem";
+            this.exportToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.exportToolStripMenuItem.Text = "Export selected items to a file...";
+            this.exportToolStripMenuItem.Click += new System.EventHandler(this.exportToolStripMenuItem_Click);
+            // 
+            // importToolStripMenuItem
+            // 
+            this.importToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Import;
+            this.importToolStripMenuItem.Name = "importToolStripMenuItem";
+            this.importToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.importToolStripMenuItem.Text = "Import items from a file...";
+            this.importToolStripMenuItem.Click += new System.EventHandler(this.importToolStripMenuItem_Click);
+            // 
+            // reloadFromDiskToolStripMenuItem
+            // 
+            this.reloadFromDiskToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Reload;
+            this.reloadFromDiskToolStripMenuItem.Name = "reloadFromDiskToolStripMenuItem";
+            this.reloadFromDiskToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.reloadFromDiskToolStripMenuItem.Text = "Reload from disk";
+            this.reloadFromDiskToolStripMenuItem.Click += new System.EventHandler(this.reloadFromDiskToolStripMenuItem_Click);
+            // 
+            // browseDireToolStripMenuItem
+            // 
+            this.browseDireToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Browse;
+            this.browseDireToolStripMenuItem.Name = "browseDireToolStripMenuItem";
+            this.browseDireToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.browseDireToolStripMenuItem.Text = "Browse directory";
+            this.browseDireToolStripMenuItem.Click += new System.EventHandler(this.browseDireToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(296, 6);
             // 
             // selectAllSuperiorToolStripMenuItem
             // 
             this.selectAllSuperiorToolStripMenuItem.Name = "selectAllSuperiorToolStripMenuItem";
-            this.selectAllSuperiorToolStripMenuItem.Size = new System.Drawing.Size(219, 24);
+            this.selectAllSuperiorToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
             this.selectAllSuperiorToolStripMenuItem.Text = "Select all Superior";
             this.selectAllSuperiorToolStripMenuItem.Click += new System.EventHandler(this.selectAllSuperiorToolStripMenuItem_Click);
             // 
             // selectAllRareToolStripMenuItem
             // 
             this.selectAllRareToolStripMenuItem.Name = "selectAllRareToolStripMenuItem";
-            this.selectAllRareToolStripMenuItem.Size = new System.Drawing.Size(219, 24);
+            this.selectAllRareToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
             this.selectAllRareToolStripMenuItem.Text = "Select all Rare";
             this.selectAllRareToolStripMenuItem.Click += new System.EventHandler(this.selectAllRareToolStripMenuItem_Click);
             // 
             // selectAllUncommonToolStripMenuItem
             // 
             this.selectAllUncommonToolStripMenuItem.Name = "selectAllUncommonToolStripMenuItem";
-            this.selectAllUncommonToolStripMenuItem.Size = new System.Drawing.Size(219, 24);
+            this.selectAllUncommonToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
             this.selectAllUncommonToolStripMenuItem.Text = "Select all Uncommon";
             this.selectAllUncommonToolStripMenuItem.Click += new System.EventHandler(this.selectAllUncommonToolStripMenuItem_Click);
             // 
             // selectAllCommonToolStripMenuItem
             // 
             this.selectAllCommonToolStripMenuItem.Name = "selectAllCommonToolStripMenuItem";
-            this.selectAllCommonToolStripMenuItem.Size = new System.Drawing.Size(219, 24);
+            this.selectAllCommonToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
             this.selectAllCommonToolStripMenuItem.Text = "Select all Common";
             this.selectAllCommonToolStripMenuItem.Click += new System.EventHandler(this.selectAllCommonToolStripMenuItem_Click);
             // 
@@ -462,5 +559,15 @@ namespace JumpSaves
         private System.Windows.Forms.ToolStripMenuItem selectAllRareToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem selectAllUncommonToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem selectAllCommonToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem transferToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem addToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cloneToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem removeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem propertiesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exportToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem importToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reloadFromDiskToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem browseDireToolStripMenuItem;
     }
 }

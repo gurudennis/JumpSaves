@@ -409,6 +409,23 @@ namespace JumpSaves
 
         private void contextMenuStrip_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            bool selectedOne = list.SelectedObjects != null && list.SelectedObjects.Count == 1;
+            bool selectedAny = list.SelectedObjects != null && list.SelectedObjects.Count > 0;
+            transferToolStripMenuItem.Visible = selectedAny;
+            transferToolStripMenuItem.Enabled = toolStripButtonTransfer.Enabled;
+            addToolStripMenuItem.Enabled = toolStripButtonAdd.Enabled;
+            cloneToolStripMenuItem.Visible = selectedOne;
+            cloneToolStripMenuItem.Enabled = toolStripButtonClone.Enabled;
+            removeToolStripMenuItem.Visible = selectedAny;
+            removeToolStripMenuItem.Enabled = toolStripButtonRemove.Enabled;
+            propertiesToolStripMenuItem.Visible = selectedOne;
+            propertiesToolStripMenuItem.Enabled = toolStripButtonEdit.Enabled;
+            exportToolStripMenuItem.Visible = selectedAny;
+            exportToolStripMenuItem.Enabled = toolStripButtonExport.Enabled;
+            importToolStripMenuItem.Enabled = toolStripButtonImport.Enabled;
+            reloadFromDiskToolStripMenuItem.Enabled = toolStripButtonReload.Enabled;
+            browseDireToolStripMenuItem.Enabled = toolStripButtonBrowse.Enabled;
+
             selectAllSuperiorToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Superior, true, Colorblind);
             selectAllRareToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Rare, true, Colorblind);
             selectAllUncommonToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Uncommon, true, Colorblind);
@@ -720,6 +737,51 @@ namespace JumpSaves
                 FileName = path,
                 UseShellExecute = true
             });
+        }
+
+        private void transferToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonTransfer_Click(sender, e);
+        }
+
+        private void addToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonAdd_Click(sender, e);
+        }
+
+        private void cloneToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonClone_Click(sender, e);
+        }
+
+        private void removeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonRemove_Click(sender, e);
+        }
+
+        private void propertiesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonEdit_Click(sender, e);
+        }
+
+        private void exportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonExport_Click(sender, e);
+        }
+
+        private void importToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonImport_Click(sender, e);
+        }
+
+        private void reloadFromDiskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonReload_Click(sender, e);
+        }
+
+        private void browseDireToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            toolStripButtonBrowse_Click(sender, e);
         }
 
         private void list_DoubleClick(object sender, EventArgs e)
