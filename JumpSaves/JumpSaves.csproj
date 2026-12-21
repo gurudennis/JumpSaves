@@ -176,6 +176,7 @@
     <None Include="Images\Export.png" />
     <None Include="Images\Import.png" />
     <None Include="Images\Experimental.png" />
+    <None Include="Images\Copy.png" />
     <Content Include="Images\OpenDirectory.png" />
     <None Include="Images\OpenFile.png" />
     <None Include="Images\Running.png" />
@@ -187,6 +188,7 @@
     <None Include="Images\Reload.png" />
     <None Include="Images\Restore.png" />
     <None Include="Images\Tutorial.png" />
+    <None Include="Images\Paste.png" />
     <Content Include="JumpSaves.ico" />
   </ItemGroup>
   <ItemGroup>

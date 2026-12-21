@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace JumpSaves
@@ -411,21 +412,34 @@ namespace JumpSaves
         {
             bool selectedOne = list.SelectedObjects != null && list.SelectedObjects.Count == 1;
             bool selectedAny = list.SelectedObjects != null && list.SelectedObjects.Count > 0;
-            transferToolStripMenuItem.Visible = selectedAny;
+
+            // Also tool strip buttons
+            transferToolStripMenuItem.Visible = selectedAny && toolStripButtonTransfer.Visible;
             transferToolStripMenuItem.Enabled = toolStripButtonTransfer.Enabled;
+            addToolStripMenuItem.Visible = toolStripButtonAdd.Visible;
             addToolStripMenuItem.Enabled = toolStripButtonAdd.Enabled;
-            cloneToolStripMenuItem.Visible = selectedOne;
+            cloneToolStripMenuItem.Visible = toolStripButtonClone.Visible && selectedOne;
             cloneToolStripMenuItem.Enabled = toolStripButtonClone.Enabled;
-            removeToolStripMenuItem.Visible = selectedAny;
+            removeToolStripMenuItem.Visible = toolStripButtonRemove.Visible && selectedAny;
             removeToolStripMenuItem.Enabled = toolStripButtonRemove.Enabled;
             propertiesToolStripMenuItem.Visible = selectedOne;
             propertiesToolStripMenuItem.Enabled = toolStripButtonEdit.Enabled;
             exportToolStripMenuItem.Visible = selectedAny;
             exportToolStripMenuItem.Enabled = toolStripButtonExport.Enabled;
+            importToolStripMenuItem.Visible = toolStripButtonImport.Visible;
             importToolStripMenuItem.Enabled = toolStripButtonImport.Enabled;
+            reloadFromDiskToolStripMenuItem.Visible = toolStripButtonReload.Visible;
             reloadFromDiskToolStripMenuItem.Enabled = toolStripButtonReload.Enabled;
+            browseDireToolStripMenuItem.Visible = toolStripButtonBrowse.Visible;
             browseDireToolStripMenuItem.Enabled = toolStripButtonBrowse.Enabled;
 
+            // Not on the tool strip
+            copyToolStripMenuItem.Visible = selectedOne;
+            copyToolStripMenuItem.Enabled = true;
+            pasteToolStripMenuItem.Visible = IsLibraryEditor;
+            pasteToolStripMenuItem.Enabled = IsLibraryEditor && ClipboardContainsValidCode;
+
+            // Special
             selectAllSuperiorToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Superior, true, Colorblind);
             selectAllRareToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Rare, true, Colorblind);
             selectAllUncommonToolStripMenuItem.ForeColor = Style.GetRarityColor(JSL.Rarity.Uncommon, true, Colorblind);
@@ -784,6 +798,35 @@ namespace JumpSaves
             toolStripButtonBrowse_Click(sender, e);
         }
 
+        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (list.SelectedObjects.Count != 1)
+            {
+                MessageBox.Show(Parent, "Select one item and press this button to copy it to the clipboard.", "Select one item", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            Row row = (Row)list.SelectedObjects[0];
+            Clipboard.SetText(row.Editor.Code);
+        }
+
+        private void pasteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!IsLibraryEditor)
+            {
+                return;
+            }
+
+            if (!ClipboardContainsValidCode)
+            {
+                MessageBox.Show(Parent, "The clipboard does not contain a valid JumpSaves item code.", "Invalid clipboard contents", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            LibraryEditor.Add(Clipboard.GetText().Trim(), JSL.ConflictBehavior.Skip);
+            Reload();
+        }
+
         private void list_DoubleClick(object sender, EventArgs e)
         {
             toolStripButtonEdit_Click(sender, e);
@@ -952,6 +995,19 @@ namespace JumpSaves
 
             list.SetObjects(rows_);
             toolStripLabelTotal.Text = $"Total: {rows_.Count}";
+        }
+
+        private bool ClipboardContainsValidCode
+        {
+            get
+            {
+                if (!Clipboard.ContainsText())
+                {
+                    return false;
+                }
+                string text = Clipboard.GetText().Trim();
+                return JSL.Codes.GetCodeType(text) != JSL.Codes.CodeType.Unknown;
+            }
         }
 
         private JSL.SaveEditor saveEditor_;

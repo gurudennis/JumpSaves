@@ -65,6 +65,8 @@ namespace JumpSaves
             this.propertiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.importToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.copyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reloadFromDiskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.browseDireToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -109,6 +111,9 @@ namespace JumpSaves
             this.list.Location = new System.Drawing.Point(0, 32);
             this.list.Margin = new System.Windows.Forms.Padding(0);
             this.list.Name = "list";
+            this.list.SelectColumnsOnRightClick = false;
+            this.list.SelectColumnsOnRightClickBehaviour = BrightIdeasSoftware.ObjectListView.ColumnSelectBehaviour.None;
+            this.list.ShowFilterMenuOnRightClick = false;
             this.list.ShowGroups = false;
             this.list.ShowItemCountOnGroups = true;
             this.list.ShowSortIndicators = false;
@@ -393,6 +398,8 @@ namespace JumpSaves
             this.propertiesToolStripMenuItem,
             this.exportToolStripMenuItem,
             this.importToolStripMenuItem,
+            this.copyToolStripMenuItem,
+            this.pasteToolStripMenuItem,
             this.reloadFromDiskToolStripMenuItem,
             this.browseDireToolStripMenuItem,
             this.toolStripSeparator1,
@@ -401,7 +408,7 @@ namespace JumpSaves
             this.selectAllUncommonToolStripMenuItem,
             this.selectAllCommonToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(300, 348);
+            this.contextMenuStrip.Size = new System.Drawing.Size(300, 400);
             this.contextMenuStrip.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_Opening);
             // 
             // transferToolStripMenuItem
@@ -459,6 +466,22 @@ namespace JumpSaves
             this.importToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
             this.importToolStripMenuItem.Text = "Import items from a file...";
             this.importToolStripMenuItem.Click += new System.EventHandler(this.importToolStripMenuItem_Click);
+            // 
+            // copyToolStripMenuItem
+            // 
+            this.copyToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Copy;
+            this.copyToolStripMenuItem.Name = "copyToolStripMenuItem";
+            this.copyToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.copyToolStripMenuItem.Text = "Copy item to clipboard";
+            this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
+            // 
+            // pasteToolStripMenuItem
+            // 
+            this.pasteToolStripMenuItem.Image = global::JumpSaves.Properties.Resources.Paste;
+            this.pasteToolStripMenuItem.Name = "pasteToolStripMenuItem";
+            this.pasteToolStripMenuItem.Size = new System.Drawing.Size(299, 26);
+            this.pasteToolStripMenuItem.Text = "Paste item from clipboard";
+            this.pasteToolStripMenuItem.Click += new System.EventHandler(this.pasteToolStripMenuItem_Click);
             // 
             // reloadFromDiskToolStripMenuItem
             // 
@@ -569,5 +592,7 @@ namespace JumpSaves
         private System.Windows.Forms.ToolStripMenuItem importToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reloadFromDiskToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem browseDireToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem copyToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem pasteToolStripMenuItem;
     }
 }

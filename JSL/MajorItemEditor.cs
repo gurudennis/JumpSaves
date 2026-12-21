@@ -602,6 +602,14 @@ namespace JSL
             }
         }
 
+        public string Code
+        {
+            get
+            {
+                return Library.GetEntryCode(Item);
+            }
+        }
+
         internal MajorItem Item { get; set; }
 
         private ModuleEditor[] Modules
@@ -1193,6 +1201,14 @@ namespace JSL
             libraryItem.EnsureUserCookie<MajorItemUserCookie>().IsNew = true;
 
             return library_.AddEntry(libraryItem, onConflict);
+        }
+
+        public void Add(string code, ConflictBehavior onConflict)
+        {
+            if (library_.AddEntryFromCode(code, onConflict, out LibraryMajorItem item))
+            {
+                item.EnsureUserCookie<MajorItemUserCookie>().IsNew = true;
+            }
         }
 
         public override void Remove(int index)

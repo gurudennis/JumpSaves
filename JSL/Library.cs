@@ -4,6 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Security.Policy;
 
 namespace JSL
 {
@@ -81,6 +82,52 @@ namespace JSL
             return AddEntry(item, item.Bytes, MakeHash(item), onConflict);
         }
 
+        public bool AddEntryFromCode(string code, ConflictBehavior onConflict, out LibraryMajorItem item)
+        {
+            byte[] bytes = Codes.FromCode(code, out Codes.CodeType type);
+            if (type != Codes.CodeType.LibraryItemLong)
+            {
+                throw new ArgumentException("Invalid code type", nameof(code));
+            }
+
+            item = new LibraryMajorItem(bytes);
+            return AddEntry(item, onConflict);
+        }
+
+        public string GetEntryCode(int index)
+        {
+            if (index < 0 || index >= entries_.Count)
+            {
+                throw new ArgumentOutOfRangeException($"Invalid index {index} for a collection of {entries_.Count} entries");
+            }
+
+            return Codes.ToCode(Codes.CodeType.LibraryItemLong, entries_[index].Item.Bytes);
+        }
+
+        public static string GetEntryCode(MajorItem item)
+        {
+            LibraryMajorItem libraryMajorItem;
+
+            if (item is LibraryMajorItem)
+            {
+                libraryMajorItem = (LibraryMajorItem)item;
+            }
+            else if (item is StoredMajorItem)
+            {
+                libraryMajorItem = LibraryMajorItem.FromStored((StoredMajorItem)item);
+            }
+            else if (item is RecentMajorItem)
+            {
+                libraryMajorItem = LibraryMajorItem.FromRecent((RecentMajorItem)item);
+            }
+            else
+            {
+                throw new ArgumentException("Invalid item type", nameof(item));
+            }
+
+            return Codes.ToCode(Codes.CodeType.LibraryItemLong, libraryMajorItem.Bytes);
+        }
+
         public void ReplaceEntry(int index, LibraryMajorItem item)
         {
             if (item == null || ContainsItem(item))
@@ -89,7 +136,7 @@ namespace JSL
             }
 
             // Prepare everything so as to make it less likely that we remove and then fail to add
-            byte[] serialized = item.Bytes;
+            byte[] bytes = item.Bytes;
             string hash = MakeHash(item);
             string fileName = MakeFileName(item.Blueprint.GivenName, hash);
 
@@ -102,7 +149,7 @@ namespace JSL
 
             RemoveEntry(index);
 
-            AddEntry(item, serialized, hash, ConflictBehavior.Overwrite);
+            AddEntry(item, bytes, hash, ConflictBehavior.Overwrite);
         }
 
         public void RemoveEntry(int index)
@@ -180,7 +227,7 @@ namespace JSL
             }
         }
 
-        private bool AddEntry(LibraryMajorItem item, byte[] serialized, string hash, ConflictBehavior onConflict)
+        private bool AddEntry(LibraryMajorItem item, byte[] bytes, string hash, ConflictBehavior onConflict)
         {
             if (item == null || ContainsItem(item))
             {
@@ -191,7 +238,7 @@ namespace JSL
             entry.FileName = MakeFileName(item.Blueprint.GivenName, hash);
             entry.Item = item;
 
-            if (WriteEntry(entry, serialized, onConflict))
+            if (WriteEntry(entry, bytes, onConflict))
             {
                 entries_.Add(entry);
                 return true;
@@ -213,35 +260,20 @@ namespace JSL
             Entry entry = new Entry();
             entry.FileName = fileName;
 
-            if (size <= HeaderSize)
+            byte[] serialized;
+            using (MemoryStream ms = new MemoryStream())
             {
-                throw new Exception($"Library file too small to be valid at {size} bytes");
+                stream.CopyTo(ms);
+                serialized = ms.ToArray();
             }
 
-            byte[] header = new byte[HeaderSize];
-            stream.Read(header, 0, header.Length);
-
-            uint version = BitConverter.ToUInt32(header, 0);
-            if (version > Version)
-            {
-                throw new Exception($"Library file versioned as {version} but this software can only interpret versions up to {Version}");
-            }
-
-            uint dataLength = BitConverter.ToUInt32(header, VersionSize);
-            if (dataLength != size - HeaderSize)
-            {
-                throw new Exception($"Corrupted library file claims to contain {dataLength} bytes of data, actually contains {size - HeaderSize} bytes of data.");
-            }
-
-            byte[] data = new byte[dataLength];
-            stream.Read(data, 0, data.Length);
-
-            entry.Item = new LibraryMajorItem(data);
+            byte[] bytes = DeserializeEntry(serialized);
+            entry.Item = new LibraryMajorItem(bytes);
 
             return entry;
         }
 
-        private bool WriteEntry(Entry entry, byte[] serialized, ConflictBehavior onConflict)
+        private bool WriteEntry(Entry entry, byte[] bytes, ConflictBehavior onConflict)
         {
             string path = MakeFilePath(entry.FileName);
             if (string.IsNullOrEmpty(path))
@@ -267,26 +299,68 @@ namespace JSL
                 }
             }
 
+            byte[] serialized = SerializeEntry(bytes);
+
+            using (FileStream file = System.IO.File.Open(path, FileMode.Create, FileAccess.Write))
+            {
+                file.Write(serialized, 0, serialized.Length);
+            }
+
+            return true;
+        }
+
+        private byte[] SerializeEntry(byte[] bytes)
+        {
             byte[] versionBytes = BitConverter.GetBytes(Version);
             if (versionBytes.Length != VersionSize)
             {
                 throw new Exception($"Expected new version object to be {VersionSize} bytes, came out as {versionBytes.Length}");
             }
 
-            byte[] dataLengthBytes = BitConverter.GetBytes(serialized.Length);
+            byte[] dataLengthBytes = BitConverter.GetBytes(bytes.Length);
             if (dataLengthBytes.Length != DataLengthSize)
             {
                 throw new Exception($"Expected new data length object to be {DataLengthSize} bytes, came out as {dataLengthBytes.Length}");
             }
 
-            using (FileStream file = System.IO.File.Open(path, FileMode.Create, FileAccess.Write))
+            using (MemoryStream stream = new MemoryStream())
             {
-                file.Write(versionBytes, 0, versionBytes.Length);
-                file.Write(dataLengthBytes, 0, dataLengthBytes.Length);
-                file.Write(serialized, 0, serialized.Length);
+                stream.Write(versionBytes, 0, versionBytes.Length);
+                stream.Write(dataLengthBytes, 0, dataLengthBytes.Length);
+                stream.Write(bytes, 0, bytes.Length);
+                return stream.ToArray();
             }
+        }
 
-            return true;
+        private byte[] DeserializeEntry(byte[] serialized)
+        {
+            using (MemoryStream stream = new MemoryStream(serialized))
+            {
+                if (serialized.Length <= HeaderSize)
+                {
+                    throw new Exception($"Library file too small to be valid at {serialized.Length} bytes");
+                }
+
+                byte[] header = new byte[HeaderSize];
+                stream.Read(header, 0, header.Length);
+
+                uint version = BitConverter.ToUInt32(header, 0);
+                if (version > Version)
+                {
+                    throw new Exception($"Library file versioned as {version} but this software can only interpret versions up to {Version}");
+                }
+
+                uint dataLength = BitConverter.ToUInt32(header, VersionSize);
+                if (dataLength != serialized.Length - HeaderSize)
+                {
+                    throw new Exception($"Corrupted library file claims to contain {dataLength} bytes of data, actually contains {serialized.Length - HeaderSize} bytes of data.");
+                }
+
+                byte[] data = new byte[dataLength];
+                stream.Read(data, 0, data.Length);
+
+                return data;
+            }
         }
 
         private void RemoveEntry(Entry entry)
@@ -377,8 +451,8 @@ namespace JSL
             }
         }
 
-        private static readonly int VersionSize = 4;
-        private static readonly int DataLengthSize = 4;
+        private static readonly int VersionSize = sizeof(uint);
+        private static readonly int DataLengthSize = sizeof(uint);
         private static readonly int HeaderSize = VersionSize + DataLengthSize;
         private static readonly uint Version = 1; // version of the format of the library itself
 

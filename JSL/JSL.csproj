@@ -79,6 +79,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BackupStore.cs" />
+    <Compile Include="Codes.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Library.cs" />
     <Compile Include="MajorItemEditor.cs" />
