@@ -207,6 +207,22 @@ namespace JumpSaves
             ApplyEditor(Editor);
         }
 
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.C) && list.Focused)
+            {
+                copyToolStripMenuItem_Click(null, null);
+                return true;
+            }
+            else if (keyData == (Keys.Control | Keys.V) && list.Focused)
+            {
+                pasteToolStripMenuItem_Click(null, null);
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private class Row
         {
             public Row(JSL.MajorItemEditor editor)

@@ -617,7 +617,7 @@
         "DisplayName" = "8:Release"
         "IsDebugOnly" = "11:FALSE"
         "IsReleaseOnly" = "11:TRUE"
-        "OutputFilename" = "8:Release\\JumpSavesSetup_1_0_25_0.msi"
+        "OutputFilename" = "8:Release\\JumpSavesSetup_1_0_25_1.msi"
         "PackageFilesAs" = "3:2"
         "PackageFileSize" = "3:-2147483648"
         "CabType" = "3:1"
@@ -687,6 +687,26 @@
         }
         "File"
         {
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0A41E5B57A7D4E75BE7699FB6DFA195C"
+            {
+            "SourcePath" = "8:..\\JumpSaves\\bin\\Release\\JumpSavesCLI.exe.config"
+            "TargetName" = "8:JumpSavesCLI.exe.config"
+            "Tag" = "8:"
+            "Folder" = "8:_00C37FB1CC0E4795BA9013CAA861F49B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_1786B097FB92E174DD2292602055CD1A"
             {
             "AssemblyRegister" = "3:1"
@@ -1558,7 +1578,7 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:JumpSaves"
-        "ProductCode" = "8:{C49ED76A-C936-44CE-8110-4D8F50264C10}"
+        "ProductCode" = "8:{6C90F6C6-8BDC-46C9-98A6-731DC01D58D7}"
         "PackageCode" = "8:{93EE00D1-C798-4DA7-9E31-065B6630B674}"
         "UpgradeCode" = "8:{F3C90592-3F16-4285-A930-9CCEA8EC2C95}"
         "AspNetVersion" = "8:2.0.50727.0"
