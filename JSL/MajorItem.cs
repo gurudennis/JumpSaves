@@ -752,7 +752,7 @@ namespace JSL
             return new LibraryMajorItem(CreateRecent().Root);
         }
 
-        private void FixBlueprint(MajorItemBlueprint blueprint)
+        public void FixBlueprint(MajorItemBlueprint blueprint)
         {
             blueprint.OwningPlayerID = metadata_.PlayerID;
             blueprint.SaveVersion = metadata_.SaveVersion;

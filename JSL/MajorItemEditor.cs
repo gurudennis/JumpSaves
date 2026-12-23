@@ -946,6 +946,7 @@ namespace JSL
             if (item.GetType() == typeof(LibraryMajorItemEditor))
             {
                 storedItem = StoredMajorItem.FromLibrary((LibraryMajorItem)item.Item);
+                new MajorItemFactory(RootEditor.SaveMetadata).FixBlueprint(storedItem.Blueprint);
             }
             else if (item.GetType() == typeof(StoredMajorItemEditor))
             {
@@ -1073,6 +1074,7 @@ namespace JSL
             if (item.GetType() == typeof(LibraryMajorItemEditor))
             {
                 recentItem = JSL.RecentMajorItem.FromLibrary((LibraryMajorItem)item.Item);
+                new MajorItemFactory(RootEditor.SaveMetadata).FixBlueprint(recentItem.Blueprint);
             }
             else if (item.GetType() == typeof(StoredMajorItemEditor))
             {
